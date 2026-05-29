@@ -1,0 +1,21 @@
+@model MiniJira.Models.Tarea
+
+<h1>Eliminar Tarea</h1>
+
+<p>¿Está seguro que desea eliminar esta tarea?</p>
+
+<h3>@Model.Titulo</h3>
+
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <input type="hidden" name="proyectoId" value="@Model.ProyectoId" />
+
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+
+    <a asp-controller="Proyectos"
+       asp-action="Details"
+       asp-route-id="@Model.ProyectoId"
+       class="btn btn-secondary">
+        Cancelar
+    </a>
+</form>

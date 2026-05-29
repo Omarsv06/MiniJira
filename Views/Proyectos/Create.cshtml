@@ -1,0 +1,28 @@
+@model MiniJira.Models.Proyecto
+
+<h1>Crear Proyecto</h1>
+
+<form asp-action="Create">
+
+    <div class="mb-3">
+        <label asp-for="Nombre"></label>
+
+        <input asp-for="Nombre" class="form-control" />
+
+        <span asp-validation-for="Nombre"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Descripcion"></label>
+
+        <textarea asp-for="Descripcion"
+                  class="form-control"></textarea>
+    </div>
+
+    <button type="submit"
+            class="btn btn-success">
+        Guardar
+    </button>
+
+</form>

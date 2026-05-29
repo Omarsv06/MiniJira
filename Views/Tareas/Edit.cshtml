@@ -1,0 +1,28 @@
+@model MiniJira.Models.Tarea
+
+<h1>Editar Tarea</h1>
+
+<form asp-action="Edit">
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="ProyectoId" />
+
+    <div class="mb-3">
+        <label asp-for="Titulo"></label>
+        <input asp-for="Titulo" class="form-control" />
+        <span asp-validation-for="Titulo" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Completada"></label>
+        <input asp-for="Completada" type="checkbox" />
+    </div>
+
+    <button type="submit" class="btn btn-success">Guardar Cambios</button>
+
+    <a asp-controller="Proyectos"
+       asp-action="Details"
+       asp-route-id="@Model.ProyectoId"
+       class="btn btn-secondary">
+        Volver
+    </a>
+</form>

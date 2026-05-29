@@ -1,0 +1,66 @@
+@model MiniJira.Models.Proyecto
+
+<h1>@Model.Nombre</h1>
+
+<p>
+    <strong>Descripción:</strong>
+    @Model.Descripcion
+</p>
+
+<a asp-controller="Tareas"
+   asp-action="Create"
+   asp-route-proyectoId="@Model.Id"
+   class="btn btn-primary">
+    Agregar Tarea
+</a>
+
+<hr />
+
+<h3>Tareas</h3>
+
+@if (Model.Tareas != null && Model.Tareas.Any())
+{
+    <ul>
+        @foreach (var tarea in Model.Tareas)
+{
+    <li>
+        @tarea.Titulo
+
+        @if (tarea.Completada)
+        {
+            <span class="text-success">(Completada)</span>
+        }
+        else
+        {
+            <span class="text-danger">(Pendiente)</span>
+        }
+
+        <a asp-controller="Tareas"
+           asp-action="Edit"
+           asp-route-id="@tarea.Id"
+           class="btn btn-warning btn-sm"
+           style="padding:2px 6px; font-size:11px">
+            Editar
+        </a>
+
+        <a asp-controller="Tareas"
+           asp-action="Delete"
+           asp-route-id="@tarea.Id"
+           class="btn btn-danger btn-sm"
+           style="padding:2px 6px; font-size:11px">
+            Eliminar
+        </a>
+    </li>
+}
+    </ul>
+}
+else
+{
+    <p>No existen tareas para este proyecto.</p>
+}
+
+<br />
+
+<a asp-action="Index" class="btn btn-secondary">
+    Volver
+</a>
